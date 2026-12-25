@@ -18,4 +18,13 @@ An expanded repository built on **Riftloom** (originally `firefliesalco/riftloom
 - Hero saves live in `localStorage`; export backups from **Settings** periodically.
 - Keep the game open in one tab only.
 
+## Deploying to GitHub Pages
+
+This repository includes a ready-to-run GitHub Actions workflow (`.github/workflows/deploy-pages.yml`) and uses relative asset paths (`base: './'`) so it works cleanly at `https://<username>.github.io/<repo-name>/`:
+
+1. Push this repository to GitHub (on the `main` branch).
+2. In your GitHub repository, open **Settings → Pages**.
+3. Under **Build and deployment → Source**, choose **GitHub Actions**.
+4. Push to `main` (or trigger the workflow manually from the **Actions** tab) to publish.
+
 Library licences are in `THIRD-PARTY-LICENSES.txt`.

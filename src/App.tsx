@@ -8,7 +8,7 @@ export default function App() {
     window.__riftloomBooted = true;
 
     const script = document.createElement('script');
-    script.src = '/riftloom-core.js';
+    script.src = `${import.meta.env.BASE_URL}riftloom-core.js`;
     script.async = false;
     document.body.appendChild(script);
   }, []);
