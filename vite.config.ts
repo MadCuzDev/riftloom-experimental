@@ -26,6 +26,14 @@ export default defineConfig(() => {
           if (fs.existsSync(distDir) && fs.existsSync(srcAssets)) {
             fs.cpSync(srcAssets, distAssets, {recursive: true, force: true});
           }
+          if (fs.existsSync(distDir)) {
+            for (const file of ['game.js', 'style.css', '.nojekyll']) {
+              const srcFile = path.resolve(__dirname, file);
+              if (fs.existsSync(srcFile)) {
+                fs.copyFileSync(srcFile, path.resolve(distDir, file));
+              }
+            }
+          }
         },
       },
     ],
