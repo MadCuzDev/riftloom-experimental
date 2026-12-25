@@ -1,6 +1,7 @@
 import { leagueBellfoundry } from './league23_bellfoundry';
 import { leagueSaltMeridian } from './league24_saltmeridian';
 import { leagueWaxworkArchive } from './league25_waxwork';
+import { expandPassiveTree } from './passiveTreeExpansion';
 import { LEAGUE_PATCH_NOTES } from './patchNotesData';
 import type { LeagueModule, RiftloomExtRegistry } from './types';
 
@@ -15,6 +16,8 @@ let selectedPatchId = 'wax';
 export function installRiftloomExtensions(): RiftloomExtRegistry {
   const ext: RiftloomExtRegistry = {
     leagueBossIds: NEW_LEAGUES.map((l) => l.bossId),
+
+    expandPassiveTree: (lU, cU) => expandPassiveTree(lU, cU),
 
     getLeagues: () => NEW_LEAGUES.map((l) => l.meta),
 

@@ -173,6 +173,7 @@ export interface LeagueModule {
 
 export interface RiftloomExtRegistry {
   leagueBossIds: string[];
+  expandPassiveTree: (lU: any[], cU: any[]) => void;
   getLeagues: () => LeagueMeta[];
   getIcons: (h: IconHelpers) => Record<string, string>;
   registerModifiers: (ctx: ModifierCtx) => void;
